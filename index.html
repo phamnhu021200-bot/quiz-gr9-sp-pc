@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang='vi'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>Quiz: Simple Present vs Present Continuous | Lop 9</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pri:#1565c0;--dark:#0d47a1;
+  --sp:#1e88e5;--spbg:#e3f2fd;
+  --pc:#00897b;--pcbg:#e0f2f1;
+  --acc:#e65100;--ok:#388e3c;--err:#c62828;
+  --bg:#eff3fb;--white:#fff;--txt:#1a1a2e;--muted:#607d8b;
+}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);min-height:100vh;color:var(--txt)}
+
+/* ── SCREEN 1: START ── */
+#s1{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.s1card{background:var(--white);border-radius:20px;padding:44px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(21,101,192,.15)}
+.s1ico{font-size:56px;margin-bottom:14px}
+.s1card h1{font-size:22px;color:var(--dark);margin-bottom:4px}
+.s1card h2{font-size:14px;color:var(--muted);font-weight:400;margin-bottom:22px}
+.infobox{background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:22px;text-align:left}
+.infobox p{font-size:13px;margin-bottom:6px}
+.infobox p:last-child{margin-bottom:0}
+.infobox b{color:var(--dark)}
+.nameinp{width:100%;padding:13px 14px;font-size:15px;border:2px solid #bbdefb;border-radius:10px;outline:none;margin-bottom:14px;font-family:inherit;transition:border-color .2s}
+.nameinp:focus{border-color:var(--sp)}
+.btn-next{width:100%;padding:15px;background:linear-gradient(135deg,var(--sp),var(--dark));color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(30,136,229,.35);transition:transform .1s}
+.btn-next:hover{transform:translateY(-2px)}
+
+/* ── SCREEN 2: THEORY ── */
+#s2{display:none;padding:24px 16px}
+.tpage{max-width:860px;margin:0 auto}
+.thdr{background:linear-gradient(135deg,var(--sp),var(--dark));color:#fff;border-radius:14px;padding:20px 24px;margin-bottom:22px;text-align:center}
+.thdr h2{font-size:20px;margin-bottom:4px}
+.thdr p{font-size:13px;opacity:.85}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+@media(max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tcard{border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.tcard-hdr{padding:12px 18px;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.tcard.sp .tcard-hdr{background:var(--sp)}
+.tcard.pc .tcard-hdr{background:var(--pc)}
+.tcard table{width:100%;border-collapse:collapse;background:var(--white)}
+.tcard td{padding:10px 14px;font-size:13px;border-bottom:1px solid #e0e0e0;vertical-align:top}
+.tcard td:first-child{font-weight:600;color:var(--muted);width:36%;background:#fafafa;white-space:nowrap}
+.tcard.sp td:last-child .fm{color:var(--sp);font-weight:700;font-family:"Courier New",monospace;font-size:13px}
+.tcard.pc td:last-child .fm{color:var(--pc);font-weight:700;font-family:"Courier New",monospace;font-size:13px}
+.tcard td:last-child{color:var(--txt)}
+.dh{font-size:12px;color:var(--muted);font-style:italic;line-height:1.6}
+.dh em{font-style:normal;font-weight:600;color:var(--txt)}
+.btn-startq{display:block;width:100%;max-width:340px;margin:0 auto;padding:15px;background:linear-gradient(135deg,var(--acc),#bf360c);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(230,81,0,.35);transition:transform .1s;text-align:center}
+.btn-startq:hover{transform:translateY(-2px)}
+
+/* ── SCREEN 3: QUIZ ── */
+#s3{display:none}
+.qhdr{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--sp),var(--dark));color:#fff;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);flex-wrap:wrap;gap:6px}
+.sname{font-size:13px;font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmr{background:rgba(255,255,255,.2);border-radius:8px;padding:5px 13px;font-size:16px;font-weight:700;font-family:"Courier New",monospace;letter-spacing:2px}
+.tmr.warn{background:rgba(255,152,0,.5)}
+.tmr.danger{background:rgba(198,40,40,.7);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.pcnt{font-size:12px;font-weight:600;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:8px}
+.qwrap{max-width:800px;margin:0 auto;padding:18px 14px 90px}
+.pban{padding:10px 16px;border-radius:10px;margin:22px 0 12px;font-size:13px;font-weight:700;color:#fff}
+.pban.sp{background:var(--sp)}
+.pban.pc{background:var(--pc)}
+.pban.mix{background:linear-gradient(135deg,var(--sp),var(--pc))}
+.qcard{background:var(--white);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.qno{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.qtxt{font-size:15px;font-weight:600;margin-bottom:12px;line-height:1.6}
+.qtxt .hl{background:var(--spbg);color:var(--dark);padding:2px 7px;border-radius:5px;font-style:normal;font-weight:700}
+.pc .hl{background:var(--pcbg);color:var(--pc)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.olbl{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:background .15s,border-color .15s;user-select:none}
+.olbl:hover{background:var(--spbg)}
+.olbl input[type=radio]{display:none}
+.obadge{width:26px;height:26px;border-radius:50%;background:#e3f2fd;color:var(--dark);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,color .15s}
+.olbl.chosen .obadge{background:var(--sp);color:#fff}
+.olbl.chosen{background:var(--spbg);border-color:var(--sp)}
+.otxt{font-size:14px}
+.sbar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:11px 18px;box-shadow:0 -2px 10px rgba(0,0,0,.1);display:flex;justify-content:center}
+.btn-nop{background:linear-gradient(135deg,var(--acc),#bf360c);color:#fff;border:none;border-radius:12px;padding:13px 52px;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(230,81,0,.35);transition:transform .1s}
+.btn-nop:hover{transform:translateY(-2px)}
+
+/* ── SCREEN 4: RESULTS ── */
+#s4{display:none;padding:18px 14px}
+.rwrap{max-width:800px;margin:0 auto}
+.rtop{background:var(--white);border-radius:20px;padding:30px;text-align:center;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.rico{font-size:54px;margin-bottom:12px}
+.rname{font-size:15px;color:var(--muted);margin-bottom:6px}
+.rscore{font-size:50px;font-weight:800;color:var(--dark);margin-bottom:4px}
+.rscore span{font-size:20px;color:var(--muted)}
+.srow{display:flex;justify-content:center;gap:30px;margin:14px 0}
+.si .big{font-size:30px;font-weight:700}
+.si .lbl{font-size:12px;color:var(--muted)}
+.cn{color:var(--ok)}.wn{color:var(--err)}
+.rmsg{display:inline-block;padding:10px 22px;border-radius:10px;font-size:15px;font-weight:700;margin-top:7px}
+.rmsg.pass{background:#e8f5e9;color:var(--ok)}
+.rmsg.fail{background:#ffebee;color:var(--err)}
+.btn-retry{margin-top:14px;padding:12px 36px;background:linear-gradient(135deg,var(--sp),var(--dark));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(30,136,229,.3)}
+.rvbox{background:var(--white);border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.rvbox h3{font-size:14px;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e0e0e0}
+.rvitem{padding:10px 13px;border-radius:8px;margin-bottom:7px;font-size:13px}
+.rvitem.ok{background:#f1f8e9}
+.rvitem.no{background:#fff5f5;border-left:3px solid var(--err)}
+.rvh{display:flex;align-items:flex-start;gap:6px;font-weight:600;margin-bottom:2px;flex-wrap:wrap}
+.rvs{color:var(--dark)}
+.rvd{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+.wa{color:var(--err)}.ra{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 1: START ══ -->
+<div id='s1'>
+  <div class='s1card'>
+    <div class='s1ico'>&#128218;</div>
+    <h1>Simple Present vs Present Continuous</h1>
+    <h2>Thi Hien Tai Don &amp; Hien Tai Tiep Dien | Lop 9</h2>
+    <div class='infobox'>
+      <p>&#128203; <b>Tong so cau:</b> 50 cau (3 phan)</p>
+      <p>&#9201; <b>Thoi gian:</b> 30 phut</p>
+      <p>&#9989; <b>Dieu kien qua:</b> Sai khong qua 10 cau</p>
+      <p>&#128214; <b>Ly thuyet:</b> Xem truoc khi lam bai</p>
+    </div>
+    <input class='nameinp' type='text' id='sname' placeholder='Nhap ten hoc sinh...' maxlength='50'/>
+    <button class='btn-next' onclick='goTheory()'>XEM LY THUYET &#8594;</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: THEORY ══ -->
+<div id='s2'>
+  <div class='tpage'>
+    <div class='thdr'>
+      <h2>&#128218; ON TAP LY THUYET TRUOC KHI LAM BAI</h2>
+      <p>Doc ky truoc khi bat dau lam bai tap nhe!</p>
+    </div>
+    <div class='tgrid'>
+      <!-- Simple Present -->
+      <div class='tcard sp'>
+        <div class='tcard-hdr'>&#128309; Thi Hien Tai Don (Simple Present)</div>
+        <table>
+          <tr><td>Khang dinh (+)</td><td><span class='fm'>S + V[-s/es]</span></td></tr>
+          <tr><td>Phu dinh (-)</td><td><span class='fm'>S + don't / doesn't + V1</span></td></tr>
+          <tr><td>Nghi van (?)</td><td><span class='fm'>Do / Does + S + V1 ...?</span></td></tr>
+          <tr><td>Dau hieu</td><td><span class='dh'><em>always, usually, often, sometimes, occasionally</em><br>every day / week / year / Sunday<br>once a day, twice a week, 3 times...</span></td></tr>
+          <tr><td>Cong dung</td><td><span class='dh'>Thoi quen, su that, su viec xay ra thuong xuyen</span></td></tr>
+        </table>
+      </div>
+      <!-- Present Continuous -->
+      <div class='tcard pc'>
+        <div class='tcard-hdr'>&#128994; Thi Hien Tai Tiep Dien (Present Continuous)</div>
+        <table>
+          <tr><td>Khang dinh (+)</td><td><span class='fm'>S + am / is / are + V-ing</span></td></tr>
+          <tr><td>Phu dinh (-)</td><td><span class='fm'>S + am not / isn't / aren't + V-ing</span></td></tr>
+          <tr><td>Nghi van (?)</td><td><span class='fm'>Am / Is / Are + S + V-ing ...?</span></td></tr>
+          <tr><td>Dau hieu</td><td><span class='dh'><em>now, right now, at the moment, at present</em><br>Look! Listen! Keep silent! (sau cau menh lenh)</span></td></tr>
+          <tr><td>Cong dung</td><td><span class='dh'>Hanh dong dang xay ra tai thoi diem noi</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <!-- Conjugation reminder -->
+    <div style='background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:22px;box-shadow:0 4px 16px rgba(0,0,0,.07)'>
+      <p style='font-weight:700;font-size:14px;color:var(--dark);margin-bottom:12px'>&#128161; Nho: Chia dong tu theo chu ngu</p>
+      <div style='display:grid;grid-template-columns:1fr 1fr;gap:14px'>
+        <div>
+          <p style='font-size:13px;font-weight:700;color:var(--sp);margin-bottom:6px'>Simple Present (V-s/es):</p>
+          <p style='font-size:12px;line-height:1.8;color:var(--txt)'>He / She / It &#8594; <b>V + s/es</b><br>I / You / We / They &#8594; <b>V</b></p>
+        </div>
+        <div>
+          <p style='font-size:13px;font-weight:700;color:var(--pc);margin-bottom:6px'>Present Continuous (to be):</p>
+          <p style='font-size:12px;line-height:1.8;color:var(--txt)'>I &#8594; <b>am</b> | He/She/It &#8594; <b>is</b><br>You/We/They &#8594; <b>are</b></p>
+        </div>
+      </div>
+    </div>
+    <button class='btn-startq' onclick='startQuiz()'>&#9654; BAT DAU LAM BAI (50 CAU)</button>
+    <p style='text-align:center;font-size:12px;color:var(--muted);margin-top:12px;padding-bottom:20px'>Thoi gian: 30 phut | Sai tren 10 cau phai lam lai</p>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: QUIZ ══ -->
+<div id='s3'>
+  <div class='qhdr'>
+    <div class='sname'>&#128100; <span id='dname'></span></div>
+    <div class='tmr' id='tmr'>&#9201; 30:00</div>
+    <div class='pcnt'>50 cau</div>
+  </div>
+  <div class='qwrap' id='qwrap'></div>
+  <div class='sbar'>
+    <button class='btn-nop' onclick='confirmSubmit()'>&#128228; NOP BAI</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 4: RESULTS ══ -->
+<div id='s4'>
+  <div class='rwrap'>
+    <div class='rtop'>
+      <div class='rico' id='rico'>&#127881;</div>
+      <div class='rname' id='rname'></div>
+      <div class='rscore' id='rscore'>0 <span>/ 50</span></div>
+      <div class='srow'>
+        <div class='si'><div class='big cn' id='cc'>0</div><div class='lbl'>&#9989; Cau Dung</div></div>
+        <div class='si'><div class='big wn' id='wc'>0</div><div class='lbl'>&#10060; Cau Sai</div></div>
+      </div>
+      <div class='rmsg' id='rmsg'></div><br>
+      <button class='btn-retry' id='rbtn' onclick='retryQuiz()' style='display:none'>&#128257; LAM LAI BAI</button>
+    </div>
+    <div class='rvbox'>
+      <h3>&#128221; Xem lai chi tiet tung cau</h3>
+      <div id='rvlist'></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var Q = [
+  // ── PHAN 1: Simple Present (Q1-20) ──
+  {p:1,s:"She _____ to school every day.",o:["go","goes","is going","are going"],a:1},
+  {p:1,s:"They usually _____ lunch at noon.",o:["has","have","are having","is having"],a:1},
+  {p:1,s:"My father _____ coffee every morning.",o:["drink","are drinking","is drinking","drinks"],a:3},
+  {p:1,s:"The Earth _____ around the Sun.",o:["move","is moving","moves","are moving"],a:2},
+  {p:1,s:"She often _____ her grandmother on Sundays.",o:["visit","are visiting","is visiting","visits"],a:3},
+  {p:1,s:"_____ your brother _____ English every day?",o:["Does / study","Do / study","Is / studying","Are / studying"],a:0},
+  {p:1,s:"We _____ to the gym three times a week.",o:["goes","go","are going","is going"],a:1},
+  {p:1,s:"Water _____ at 100 degrees Celsius.",o:["is boiling","boil","boils","are boiling"],a:2},
+  {p:1,s:"The students _____ their homework every night.",o:["does","do","is doing","are doing"],a:1},
+  {p:1,s:"She always _____ to music while she studies.",o:["listen","listens","is listening","are listening"],a:1},
+  {p:1,s:"I usually _____ up at 6 a.m.",o:["get","gets","am getting","is getting"],a:0},
+  {p:1,s:"He _____ five languages fluently.",o:["speak","speaks","is speaking","are speaking"],a:1},
+  {p:1,s:"_____ you _____ to school by bike every day?",o:["Are / going","Do / go","Does / go","Is / going"],a:1},
+  {p:1,s:"She _____ not _____ meat. She's a vegetarian.",o:["do / eat","is / eating","does / eat","are / eating"],a:2},
+  {p:1,s:"The sun _____ in the east and _____ in the west.",o:["rise / set","rises / sets","is rising / setting","rose / sets"],a:1},
+  {p:1,s:"_____ your parents _____ to work by car?",o:["Do / go","Does / go","Are / going","Is / going"],a:0},
+  {p:1,s:"He never _____ his room.",o:["clean","cleans","is cleaning","are cleaning"],a:1},
+  {p:1,s:"The train _____ at 7:30 every morning.",o:["leave","leaves","is leaving","are leaving"],a:1},
+  {p:1,s:"We _____ football once a week.",o:["plays","play","is playing","are playing"],a:1},
+  {p:1,s:"Lan _____ her homework after dinner every day.",o:["does","do","is doing","are doing"],a:0},
+  // ── PHAN 2: Present Continuous (Q21-40) ──
+  {p:2,s:"Look! The children _____ in the park.",o:["play","plays","are playing","is playing"],a:2},
+  {p:2,s:"He _____ TV at the moment.",o:["watches","watch","are watching","is watching"],a:3},
+  {p:2,s:"Listen! Someone _____ at the door.",o:["knock","knocks","is knocking","are knocking"],a:2},
+  {p:2,s:"My mother _____ flowers right now.",o:["water","waters","is watering","are watering"],a:2},
+  {p:2,s:"_____ you _____ a good book now?",o:["Do / read","Are / reading","Does / read","Is / reading"],a:1},
+  {p:2,s:"The baby _____ a nap at the moment.",o:["take","takes","is taking","are taking"],a:2},
+  {p:2,s:"Nam _____ basketball with his friends right now.",o:["play","plays","is playing","are playing"],a:2},
+  {p:2,s:"_____ they _____ their homework now?",o:["Do / do","Are / doing","Does / do","Is / doing"],a:1},
+  {p:2,s:"Look at Minh! He _____ very fast.",o:["run","runs","is running","are running"],a:2},
+  {p:2,s:"She _____ her lunch at the moment. (phu dinh)",o:["don't eat","isn't eating","aren't eating","not eats"],a:1},
+  {p:2,s:"_____ it _____ outside right now?",o:["Does / rain","Is / raining","Do / rain","Are / raining"],a:1},
+  {p:2,s:"The students _____ attention in class right now.",o:["pay","pays","is paying","are paying"],a:3},
+  {p:2,s:"I _____ a letter to my friend now.",o:["write","writes","am writing","is writing"],a:2},
+  {p:2,s:"She _____ to music at the moment. (phu dinh)",o:["doesn't listen","isn't listening","aren't listening","not listens"],a:1},
+  {p:2,s:"Look! The teacher _____ something on the board.",o:["write","writes","is writing","are writing"],a:2},
+  {p:2,s:"_____ your father _____ the car in the garage now?",o:["Does / wash","Is / washing","Do / wash","Are / washing"],a:1},
+  {p:2,s:"Keep silent! The baby _____.",o:["sleeps","sleep","is sleeping","are sleeping"],a:2},
+  {p:2,s:"Look! They _____ at me and _____ goodbye.",o:["are looking / waving","look / wave","looks / waves","is looking / waving"],a:0},
+  {p:2,s:"What _____ you _____ right now?",o:["do / do","are / doing","does / do","is / doing"],a:1},
+  {p:2,s:"The cat _____ on the sofa at the moment.",o:["sleep","sleeps","is sleeping","are sleeping"],a:2},
+  // ── PHAN 3: Ket hop 2 thi (Q41-50) ──
+  {p:3,s:"She _____ to school every day, but today she _____ home because she's sick.",o:["goes / stays","goes / is staying","is going / stays","go / is staying"],a:1},
+  {p:3,s:"Look! Nam _____ his homework, but he usually _____ it in the evening.",o:["does / does","is doing / does","does / is doing","is doing / is doing"],a:1},
+  {p:3,s:"I _____ a lot of books. Right now, I _____ a novel.",o:["read / am reading","reads / is reading","read / read","am reading / read"],a:0},
+  {p:3,s:"He usually _____ to work by bus, but today he _____ a taxi.",o:["goes / takes","goes / is taking","is going / takes","go / is taking"],a:1},
+  {p:3,s:"They _____ volleyball every Saturday, but now they _____ basketball.",o:["play / are playing","plays / are playing","play / playing","are playing / play"],a:0},
+  {p:3,s:"Now she _____ to music while her sister _____ for the exam.",o:["listens / studies","is listening / is studying","listens / is studying","is listening / studies"],a:1},
+  {p:3,s:"'What _____ you _____ right now?' - 'I _____ dinner.'",o:["do / do / cook","are / doing / am cooking","does / do / cook","is / doing / cook"],a:1},
+  {p:3,s:"He usually _____ to bed at 10 p.m., but tonight he _____ a movie.",o:["goes / watches","goes / is watching","is going / watches","go / is watching"],a:1},
+  {p:3,s:"The birds often _____ south in winter, but now they _____ north.",o:["fly / are flying","flies / are flying","fly / fly","are flying / fly"],a:0},
+  {p:3,s:"'_____ your parents _____ TV now?' - 'No, they _____ in the garden.'",o:["Do / watch / work","Are / watching / are working","Does / watch / working","Are / watching / work"],a:1}
+];
+
+var LB = ['A','B','C','D'];
+var sName='', tLeft=1800, tInt=null, done=false, ua=[];
+
+function goTheory() {
+  var inp = document.getElementById('sname');
+  var n = inp.value.trim();
+  if (!n) {
+    inp.style.borderColor='#e53935';
+    inp.placeholder='Nhap ten truoc!';
+    inp.focus();
+    return;
+  }
+  sName = n;
+  document.getElementById('dname').textContent = n;
+  document.getElementById('s1').style.display = 'none';
+  document.getElementById('s2').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function startQuiz() {
+  document.getElementById('s2').style.display = 'none';
+  document.getElementById('s3').style.display = 'block';
+  buildQ();
+  startTimer();
+  window.scrollTo(0,0);
+}
+
+function buildQ() {
+  var wrap = document.getElementById('qwrap');
+  var html = '';
+  var curP = 0;
+  for (var i=0; i<Q.length; i++) {
+    var q = Q[i];
+    if (q.p !== curP) {
+      curP = q.p;
+      if (curP===1) html += '<div class="pban sp">&#128309; Phan 1: Thi Hien Tai Don (Simple Present) &nbsp; Cau 1 - 20</div>';
+      else if (curP===2) html += '<div class="pban pc">&#128994; Phan 2: Thi Hien Tai Tiep Dien (Present Continuous) &nbsp; Cau 21 - 40</div>';
+      else html += '<div class="pban mix">&#9889; Phan 3: Ket Hop 2 Thi &nbsp; Cau 41 - 50</div>';
+    }
+    var cls = q.p===1?'sp':(q.p===2?'pc':'mix');
+    html += '<div class="qcard ' + cls + '">';
+    html += '<div class="qno">Cau ' + (i+1) + ' / 50</div>';
+    html += '<div class="qtxt"><em class="hl">' + q.s + '</em></div>';
+    html += '<div class="opts" id="op' + i + '">';
+    for (var j=0; j<q.o.length; j++) {
+      html += '<label class="olbl" id="lb' + i + '_' + j + '" onclick="pick(' + i + ',' + j + ')">';
+      html += '<input type="radio" name="q' + i + '" value="' + j + '">';
+      html += '<span class="obadge">' + LB[j] + '</span>';
+      html += '<span class="otxt">' + q.o[j] + '</span>';
+      html += '</label>';
+    }
+    html += '</div></div>';
+  }
+  wrap.innerHTML = html;
+}
+
+function pick(qi, oi) {
+  for (var j=0;j<4;j++) {
+    var l = document.getElementById('lb'+qi+'_'+j);
+    if (l) l.classList.remove('chosen');
+  }
+  var c = document.getElementById('lb'+qi+'_'+oi);
+  if (c) c.classList.add('chosen');
+  var r = document.querySelector('input[name="q'+qi+'"][value="'+oi+'"]');
+  if (r) r.checked = true;
+}
+
+function startTimer() {
+  tInt = setInterval(function(){
+    tLeft--;
+    var m=Math.floor(tLeft/60), s=tLeft%60;
+    var tb=document.getElementById('tmr');
+    tb.textContent = '&#9201; '+pad(m)+':'+pad(s);
+    if (tLeft<=60) tb.className='tmr danger';
+    else if (tLeft<=300) tb.className='tmr warn';
+    if (tLeft<=0){clearInterval(tInt);submitQ();}
+  },1000);
+}
+function pad(n){return n<10?'0'+n:''+n;}
+
+function confirmSubmit() {
+  var bl=[];
+  for (var i=0;i<Q.length;i++) {
+    if (!document.querySelector('input[name="q'+i+'"]:checked')) bl.push(i+1);
+  }
+  var msg = bl.length>0
+    ? 'Ban con '+bl.length+' cau chua tra loi. Van nop bai?'
+    : 'Nop bai? Sau khi nop khong the sua.';
+  if (confirm(msg)) submitQ();
+}
+
+function submitQ() {
+  if (done) return;
+  done=true;
+  clearInterval(tInt);
+  var ok=0; ua=[];
+  for (var i=0;i<Q.length;i++) {
+    var s=document.querySelector('input[name="q'+i+'"]:checked');
+    var v=s?parseInt(s.value):-1;
+    ua.push(v);
+    if (v===Q[i].a) ok++;
+  }
+  showRes(ok);
+}
+
+function showRes(ok) {
+  document.getElementById('s3').style.display='none';
+  document.getElementById('s4').style.display='block';
+  var wr=50-ok, pass=wr<=10;
+  document.getElementById('rico').innerHTML = pass?'&#127881;':'&#128517;';
+  document.getElementById('rname').textContent = '&#128100; '+sName;
+  document.getElementById('rscore').innerHTML = ok+' <span>/ 50</span>';
+  document.getElementById('cc').textContent=ok;
+  document.getElementById('wc').textContent=wr;
+  var msg=document.getElementById('rmsg');
+  if (pass){msg.className='rmsg pass';msg.innerHTML='&#9989; Xuat sac! Vuot qua bai kiem tra!';}
+  else{msg.className='rmsg fail';msg.innerHTML='&#10060; Sai '+wr+' cau - Phai lam lai bai!';document.getElementById('rbtn').style.display='inline-block';}
+  // review
+  var html='';
+  for (var i=0;i<Q.length;i++) {
+    var q=Q[i], u=ua[i], isOk=(u===q.a);
+    var partLabel = q.p===1?'[SP] ':q.p===2?'[PC] ':'[Mix] ';
+    html+='<div class="rvitem '+(isOk?'ok':'no')+'">';
+    html+='<div class="rvh"><span>'+(isOk?'&#9989;':'&#10060;')+'</span><span>Cau '+(i+1)+'</span><span class="rvs">'+partLabel+q.s+'</span></div>';
+    if (!isOk) {
+      var ya=u===-1?'Bo trong':(LB[u]+'. '+q.o[u]);
+      html+='<div class="rvd"><span class="wa">Ban chon: '+ya+'</span><br><span class="ra">&#10004; Dap an dung: '+LB[q.a]+'. '+q.o[q.a]+'</span></div>';
+    }
+    html+='</div>';
+  }
+  document.getElementById('rvlist').innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+function retryQuiz() {
+  done=false; tLeft=1800; ua=[];
+  document.getElementById('s4').style.display='none';
+  document.getElementById('s1').style.display='flex';
+  document.getElementById('tmr').textContent='&#9201; 30:00';
+  document.getElementById('tmr').className='tmr';
+  document.getElementById('sname').value=sName;
+  document.getElementById('rbtn').style.display='none';
+}
+
+document.getElementById('sname').addEventListener('keydown',function(e){
+  if(e.key==='Enter') goTheory();
+});
+</script>
+</body>
+</html>
